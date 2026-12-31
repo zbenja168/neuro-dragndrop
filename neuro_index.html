@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neuro Games · Active Transport</title>
+<style>
+  :root{--bg:#0a0805;--surface:#14110b;--surface2:#1d1812;--text:#f1f5f9;--muted:#94a3b8;--border:rgba(255,255,255,0.07);}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh;}
+
+  header{background:linear-gradient(160deg,#1a1305 0%,#2a1f08 50%,#0a0805 100%);border-bottom:1px solid var(--border);padding:44px 24px 36px;text-align:center;position:relative;overflow:hidden;}
+  header::after{content:'\1F52C';position:absolute;font-size:360px;opacity:.025;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;}
+  header h1{font-size:2.4rem;font-weight:800;letter-spacing:-0.5px;background:linear-gradient(135deg,#f8fafc 30%,#3b82f6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:6px;position:relative;}
+  header p{color:var(--muted);font-size:.9rem;position:relative;}
+  .pills{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap;position:relative;}
+  .pill{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:20px;padding:5px 14px;font-size:.78rem;color:var(--muted);}
+  .pill b{color:#3b82f6;}
+
+  .search-wrap{max-width:460px;margin:22px auto 0;position:relative;}
+  .search-wrap input{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:10px 44px 10px 18px;color:var(--text);font-size:.85rem;outline:none;transition:.2s;}
+  .search-wrap input:focus{border-color:#3b82f6;box-shadow:0 0 0 3px rgba(59, 130, 246, .18);}
+  .search-wrap input::placeholder{color:var(--muted);}
+  .search-ico{position:absolute;right:15px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:.85rem;pointer-events:none;}
+
+  main{max-width:1380px;margin:0 auto;padding:32px 16px 56px;}
+  .no-results{text-align:center;color:var(--muted);padding:60px 20px;font-size:.9rem;display:none;}
+
+  .week{margin-bottom:44px;}
+  .week-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 22px;padding:14px 18px;border-radius:12px;background:linear-gradient(135deg,rgba(59, 130, 246, .16),rgba(59, 130, 246, .04));border:1px solid rgba(59, 130, 246, .28);}
+  .week-label{font-size:1.15rem;font-weight:800;letter-spacing:-.01em;color:#3b82f6;}
+  .week-sub{font-size:.9rem;color:var(--text);opacity:.85;}
+  .week-count{margin-left:auto;font-size:.7rem;color:var(--muted);white-space:nowrap;}
+  @media (max-width:640px){.week-count{margin-left:0;flex-basis:100%;}}
+  .section{margin-bottom:32px;}
+  .section-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--border);}
+  .section-icon{font-size:1.2rem;line-height:1;}
+  .section-title{font-size:.95rem;font-weight:700;color:var(--text);}
+  .section-badge{margin-left:auto;background:var(--surface2);border-radius:10px;padding:2px 8px;font-size:.68rem;color:var(--muted);}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:7px;}
+  a.card{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:11px 12px;text-decoration:none;color:var(--text);display:flex;align-items:flex-start;gap:9px;transition:.15s;}
+  a.card:hover{border-color:var(--c,#3b82f6);background:var(--surface2);transform:translateY(-2px);box-shadow:0 6px 24px rgba(0,0,0,.5);}
+  .num{flex-shrink:0;background:var(--c,#3b82f6);color:#fff;border-radius:5px;padding:2px 5px;font-size:.6rem;font-weight:800;margin-top:1px;opacity:.9;letter-spacing:.3px;}
+  .ctitle{font-size:.75rem;line-height:1.45;color:var(--text);}
+  .sess-head{margin:6px 0 12px;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);}
+</style>
+<script defer src="https://activetransport.app/static/tool-track.js"></script>
+<!-- at-tools -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="at-tools.css?v=d9513977">
+<!-- /at-tools -->
+</head>
+<body>
+<!-- at-header --><script src="at-site.js?v=d9513977"></script><script src="at-header.js?v=d9513977" data-page="index"></script><!-- /at-header -->
+
+<header class="at-hero">
+  <div class="pills">
+    <span class="pill"><b>92</b> games</span>
+    <span class="pill"><b>23</b> source bricks</span>
+    <span class="pill"><b>23</b> sections</span>
+  </div>
+  <div class="search-wrap">
+    <input type="text" id="search" placeholder="Search by topic or number&hellip;" autocomplete="off">
+    <span class="search-ico">&#x2315;</span>
+  </div>
+</header>
+
+<main>
+<div class="no-results" id="noResults">No games match your search.</div>
+
+<div class="week" data-week>
+  <div class="week-head">
+    <span class="week-label">Week 1</span>
+    <span class="week-sub">Organization, Development, Neurons & Cortex</span>
+    <span class="week-count">10 lectures &middot; 40 games</span>
+  </div>
+
+<div class="sess-head" data-sess>Session 1</div>
+<section class="section" data-section>
+  <div class="section-head"><svg class="dx-glyph" aria-hidden="true" style="color:#f59e0b"><use href="at-glyphs.svg?v=d9513977#g-brain"/></svg>
+    <span class="section-icon"></span>
+    <span class="section-title">Organizing the Nervous System</span>
+    <span class="section-badge">4 games</span>
+  </div>
+  <div class="cards">
+    <a class="card" href="neuro_01_glial_cells.html" style="--c:#f59e0b"><span class="num">01</span><span class="ctitle">Glial Cell Types and Roles</span></a>
+    <a class="card" href="neuro_02_nervous_system_divisions.html" style="--c:#f59e0b"><span class="num">02</span><span class="ctitle">Divisions of the Nervous System</span></a>
+    <a class="card" href="neuro_03_cns_regions.html" style="--c:#f59e0b"><span class="num">03</span><span class="ctitle">Neuraxis Regions: Function and Position</span></a>
+    <a class="card" href="neuro_04_localizing_lesions.html" style="--c:#f59e0b"><span class="num">04</span><span class="ctitle">Localizing the Lesion</span></a>
+  </div>
+</section>
+
+<section class="section" data-section>
+  <div class="section-head"><svg class="dx-glyph" aria-hidden="true" style="color:#10b981"><use href="at-glyphs.svg?v=d9513977#g-embryo"/></svg>
+    <span class="section-icon"></span>
+    <span class="section-title">Development of the Nervous System</span>
+    <span class="section-badge">4 games</span>
+  </div>
+  <div class="cards">
+    <a class="card" href="neuro_05_tube_layers_and_plates.html" style="--c:#10b981"><span class="num">05</span><span class="ctitle">Neural Tube Layers and Plates</span></a>
+    <a class="card" href="neuro_06_secondary_brain_vesicles.html" style="--c:#10b981"><span class="num">06</span><span class="ctitle">The Five Secondary Brain Vesicles</span></a>
+    <a class="card" href="neuro_07_ectoderm_fates.html" style="--c:#10b981"><span class="num">07</span><span class="ctitle">Fates of the Ectoderm</span></a>
+    <a class="card" href="neuro_08_developmental_signals.html" style="--c:#10b981"><span class="num">08</span><span class="ctitle">Signals That Guide Neural Development</span></a>
+  </div>
+</section>
+
+<section class="section" data-section>
+  <div class="section-head"><svg class="dx-glyph" aria-hidden="true" style="color:#8b5cf6"><use href="at-glyphs.svg?v=d9513977#g-embryo"/></svg>
+    <span class="section-icon"></span>
+    <span class="section-title">Congenital Disorders of the Central Nervous System</span>
+    <span class="section-badge">4 games</span>
+  </div>
+  <div class="cards">
+    <a class="card" href="neuro_09_neural_tube_defects.html" style="--c:#8b5cf6"><span class="num">09</span><span class="ctitle">Neural Tube Defects</span></a>
+    <a class="card" href="neuro_10_forebrain_anomalies.html" style="--c:#8b5cf6"><span class="num">10</span><span class="ctitle">Forebrain Anomalies</span></a>
+    <a class="card" href="neuro_11_posterior_fossa_malformations.html" style="--c:#8b5cf6"><span class="num">11</span><span class="ctitle">Posterior Fossa Malformations</span></a>
+    <a class="card" href="neuro_12_csf_and_cord_cavities.html" style="--c:#8b5cf6"><span class="num">12</span><span class="ctitle">Hydrocephalus and Cord Cavities</span></a>
+  </div>
+</section>
+
+<section class="section" data-section>
+  <div class="section-head"><svg class="dx-glyph" aria-hidden="true" style="color:#06b6d4"><use href="at-glyphs.svg?v=d9513977#g-brain"/></svg>
+    <span class="section-icon"></span>
+    <span class="section-title">Cerebral Palsy (CP)</span>
+    <span class="section-badge">4 games</span>
+  </div>
+  <div class="cards">
+    <a class="card" href="neuro_13_injury_to_phenotype.html" style="--c:#06b6d4"><span class="num">13</span><span class="ctitle">Brain Injury to CP Phenotype</span></a>
+    <a class="card" href="neuro_14_primitive_reflexes.html" style="--c:#06b6d4"><span class="num">14</span><span class="ctitle">Primitive Reflexes</span></a>
+    <a class="card" href="neuro_15_cp_phenotypes.html" style="--c:#06b6d4"><span class="num">15</span><span class="ctitle">Clinical Phenotypes of CP</span></a>
+    <a class="card" href="neuro_16_cp_vs_mimics.html" style="--c:#06b6d4"><span class="num">16</span><span class="ctitle">CP and Disorders That Mimic It</span></a>
+  </div>
+</section>
+
+<div class="sess-head" data-sess>Session 2</div>
+<section class="section" data-section>
+  <div class="section-head"><svg class="dx-glyph" aria-hidden="true" style="color:#ec4899"><use href="at-glyphs.svg?v=d9513977#g-microscope"/></svg>
+    <span class="section-icon"></span>
+    <span class="section-title">Nervous Tissue Histology and Introduction to Reactive and Injury Patterns</span>
+    <span class="section-badge">4 games</span>
+  </div>
+  <div class="cards">
+    <a class="card" href="neuro_17_glial_cells.html" style="--c:#ec4899"><span class="num">17</span><span class="ctitle">Glial Cells of the CNS and PNS</span></a>
+    <a class="card" href="neuro_18_reactive_injury_patterns.html" style="--c:#ec4899"><span class="num">18</span><span class="ctitle">Reactive and Injury Patterns of the CNS</span></a>
+    <a class="card" href="neuro_19_coverings_cns_pns.html" style="--c:#ec4899"><span class="num">19</span><span class="ctitle">Connective Tissue Coverings: Meninges and Nerve Sheaths</span></a>
+    <a class="card" href="neuro_20_axon_myelin_injury.html" style="--c:#ec4899"><span class="num">20</span><span class="ctitle">Axon and Myelin Injury and Repair</span></a>
+  </div>
+</section>
+
+<section class="section" data-section>
+  <div class="section-head"><svg class="dx-glyph" aria-hidden="true" style="color:#84cc16"><use href="at-glyphs.svg?v=d9513977#g-neuron"/></svg>
+    <span class="section-icon"></span>
+    <span class="section-title">Myelin and Axonal Conduction</span>
+    <span class="section-badge">4 games</span>
+  </div>
+  <div class="cards">
+    <a class="card" href="neuro_21_axon_properties_velocity.html" style="--c:#84cc16"><span class="num">21</span><span class="ctitle">Axon Properties and Conduction Velocity</span></a>
+    <a class="card" href="neuro_22_saltatory_parts.html" style="--c:#84cc16"><span class="num">22</span><span class="ctitle">Saltatory Conduction: Who Does What</span></a>
+    <a class="card" href="neuro_23_demyelination_spectrum.html" style="--c:#84cc16"><span class="num">23</span><span class="ctitle">Demyelination: From Slowing to Block</span></a>
+    <a class="card" href="neuro_24_conduction_disorders.html" style="--c:#84cc16"><span class="num">24</span><span class="ctitle">Disorders of Axonal Conduction</span></a>
+  </div>
+</section>
+
+<section class="section" data-section>
+  <div class="section-head"><svg class="dx-glyph" aria-hidden="true" style="color:#f97316"><use href="at-glyphs.svg?v=d9513977#g-curve"/></svg>
+    <span class="section-icon"></span>
+    <span class="section-title">Neuronal Integration</span>
+    <span class="section-badge">4 games</span>
+  </div>
+  <div class="cards">
+    <a class="card" href="neuro_25_channel_opening_outcomes.html" style="--c:#f97316"><span class="num">25</span><span class="ctitle">What Happens When the Channel Opens?</span></a>
+    <a class="card" href="neuro_26_conductance_driving_force.html" style="--c:#f97316"><span class="num">26</span><span class="ctitle">Conductance x Driving Force</span></a>
+    <a class="card" href="neuro_27_summation_and_inhibition_types.html" style="--c:#f97316"><span class="num">27</span><span class="ctitle">Summation and Inhibition</span></a>
+    <a class="card" href="neuro_28_integrated_input_to_output.html" style="--c:#f97316"><span class="num">28</span><span class="ctitle">From Integrated Input to Firing</span></a>
+  </div>
+</section>
+
+<section class="section" data-section>
+  <div class="section-head"><svg class="dx-glyph" aria-hidden="true" style="color:#3b82f6"><use href="at-glyphs.svg?v=d9513977#g-receptor"/></svg>
+    <span class="section-icon"></span>
+    <span class="section-title">Synaptic Transmission</span>
+    <span class="section-badge">4 games</span>
+  </div>
+  <div class="cards">
+    <a class="card" href="neuro_29_synapse_molecular_players.html" style="--c:#3b82f6"><span class="num">29</span><span class="ctitle">Molecular Players at the Synapse</span></a>
+    <a class="card" href="neuro_30_presynaptic_changes_release.html" style="--c:#3b82f6"><span class="num">30</span><span class="ctitle">Presynaptic Changes and Transmitter Release</span></a>
+    <a class="card" href="neuro_31_localize_synaptic_dysfunction.html" style="--c:#3b82f6"><span class="num">31</span><span class="ctitle">Localize the Synaptic Dysfunction</span></a>
+    <a class="card" href="neuro_32_fast_vs_slow_signaling.html" style="--c:#3b82f6"><span class="num">32</span><span class="ctitle">Electrical, Chemical, Ionotropic, Metabotropic</span></a>
+  </div>
+</section>
+
+<div class="sess-head" data-sess>Session 3</div>
+<section class="section" data-section>
+  <div class="section-head"><svg class="dx-glyph" aria-hidden="true" style="color:#f59e0b"><use href="at-glyphs.svg?v=d9513977#g-brain"/></svg>
+    <span class="section-icon"></span>
+    <span class="section-title">Cerebral Hemispheres: Structures and Functions</span>
+    <span class="section-badge">4 games</span>
+  </div>
+  <div class="cards">
+    <a class="card" href="neuro_33_four_cerebral_lobes.html" style="--c:#f59e0b"><span class="num">33</span><span class="ctitle">The Four Cerebral Lobes</span></a>
+    <a class="card" href="neuro_34_cortical_areas_lesions.html" style="--c:#f59e0b"><span class="num">34</span><span class="ctitle">Cortical Areas and Their Lesions</span></a>
+    <a class="card" href="neuro_35_hemorrhages_herniations.html" style="--c:#f59e0b"><span class="num">35</span><span class="ctitle">Intracranial Hemorrhages and Herniations</span></a>
+    <a class="card" href="neuro_36_midline_structures.html" style="--c:#f59e0b"><span class="num">36</span><span class="ctitle">Midline and Brainstem Structures</span></a>
+  </div>
+</section>
+
+<section class="section" data-section>
+  <div class="section-head"><svg class="dx-glyph" aria-hidden="true" style="color:#10b981"><use href="at-glyphs.svg?v=d9513977#g-skull"/></svg>
+    <span class="section-icon"></span>
+    <span class="section-title">Introduction to Neuroimaging</span>
+    <span class="section-badge">4 games</span>
+  </div>
+  <div class="cards">
+    <a class="card" href="neuro_37_ct_and_vascular_studies.html" style="--c:#10b981"><span class="num">37</span><span class="ctitle">CT, Angiography and Ultrasound Studies</span></a>
+    <a class="card" href="neuro_38_mri_sequences.html" style="--c:#10b981"><span class="num">38</span><span class="ctitle">MRI Sequences</span></a>
+    <a class="card" href="neuro_39_intracranial_bleeds_and_injury.html" style="--c:#10b981"><span class="num">39</span><span class="ctitle">Intracranial Hemorrhage and Traumatic Injury</span></a>
+    <a class="card" href="neuro_40_first_and_definitive_study.html" style="--c:#10b981"><span class="num">40</span><span class="ctitle">Which Study for Which Disorder</span></a>
+  </div>
+</section>
+</div>
+
+<div class="week" data-week>
+  <div class="week-head">
+    <span class="week-label">Week 2</span>
+    <span class="week-sub">Spinal Cord Pathways, Pain, Autonomics & Nerve Drugs</span>
+    <span class="week-count">13 lectures &middot; 52 games</span>
+  </div>
+
+<div class="sess-head" data-sess>Session 1</div>
+<section class="section" data-section>
+  <div class="section-head"><svg class="dx-glyph" aria-hidden="true" style="color:#8b5cf6"><use href="at-glyphs.svg?v=d9513977#g-spine"/></svg>
+    <span class="section-icon"></span>
+    <span class="section-title">Ascending Somatosensory Pathways</span>
+    <span class="section-badge">4 games</span>
+  </div>
+  <div class="cards">
+    <a class="card" href="neuro_41_neuron_chain.html" style="--c:#8b5cf6"><span class="num">41</span><span class="ctitle">The Three-Neuron Chains</span></a>
+    <a class="card" href="neuro_42_lesion_patterns.html" style="--c:#8b5cf6"><span class="num">42</span><span class="ctitle">Where Is the Lesion?</span></a>
+    <a class="card" href="neuro_43_white_matter_routes.html" style="--c:#8b5cf6"><span class="num">43</span><span class="ctitle">White Matter Routes to the Cortex</span></a>
+    <a class="card" href="neuro_44_sensory_qualities.html" style="--c:#8b5cf6"><span class="num">44</span><span class="ctitle">Qualities of Sensation</span></a>
+  </div>
+</section>
+
+<section class="section" data-section>
+  <div class="section-head"><svg class="dx-glyph" aria-hidden="true" style="color:#06b6d4"><use href="at-glyphs.svg?v=d9513977#g-spine"/></svg>
+    <span class="section-icon"></span>
+    <span class="section-title">Descending Motor Pathways</span>
+    <span class="section-badge">4 games</span>
+  </div>
+  <div class="cards">
+    <a class="card" href="neuro_45_descending_tracts.html" style="--c:#06b6d4"><span class="num">45</span><span class="ctitle">Descending Motor Tracts</span></a>
+    <a class="card" href="neuro_46_lesion_patterns.html" style="--c:#06b6d4"><span class="num">46</span><span class="ctitle">Motor Lesions: UMN vs LMN Patterns</span></a>
+    <a class="card" href="neuro_47_voluntary_pathway_stations.html" style="--c:#06b6d4"><span class="num">47</span><span class="ctitle">Voluntary Motor Pathway: Cortex to Muscle</span></a>
+    <a class="card" href="neuro_48_motor_neuron_types.html" style="--c:#06b6d4"><span class="num">48</span><span class="ctitle">Motor Neuron Types</span></a>
+  </div>
+</section>
+
+<section class="section" data-section>
+  <div class="section-head"><svg class="dx-glyph" aria-hidden="true" style="color:#ec4899"><use href="at-glyphs.svg?v=d9513977#g-muscle"/></svg>
+    <span class="section-icon"></span>
+    <span class="section-title">Signs of Upper and Lower Motor Neuron Lesions</span>
+    <span class="section-badge">4 games</span>
+  </div>
+  <div class="cards">
+    <a class="card" href="neuro_49_umn_lmn_als_patterns.html" style="--c:#ec4899"><span class="num">49</span><span class="ctitle">UMN vs LMN vs ALS: The Exam Patterns</span></a>
+    <a class="card" href="neuro_50_motor_signs_defined.html" style="--c:#ec4899"><span class="num">50</span><span class="ctitle">Six Motor Signs: What, How and Why</span></a>
+    <a class="card" href="neuro_51_motor_pathway_stations.html" style="--c:#ec4899"><span class="num">51</span><span class="ctitle">Cortex to Muscle: Stations of the Motor Pathway</span></a>
+    <a class="card" href="neuro_52_lesion_scenarios.html" style="--c:#ec4899"><span class="num">52</span><span class="ctitle">Name the Lesion: Five Clinical Scenarios</span></a>
+  </div>
+</section>
+
+<section class="section" data-section>
+  <div class="section-head"><svg class="dx-glyph" aria-hidden="true" style="color:#84cc16"><use href="at-glyphs.svg?v=d9513977#g-sarcomere"/></svg>
+    <span class="section-icon"></span>
+    <span class="section-title">Spinal Reflexes</span>
+    <span class="section-badge">4 games</span>
+  </div>
+  <div class="cards">
+    <a class="card" href="neuro_53_four_spinal_reflexes.html" style="--c:#84cc16"><span class="num">53</span><span class="ctitle">The Four Spinal Reflexes</span></a>
+    <a class="card" href="neuro_54_spindle_tendon_fibers.html" style="--c:#84cc16"><span class="num">54</span><span class="ctitle">Spindle and Tendon Organ Wiring</span></a>
+    <a class="card" href="neuro_55_bedside_reflex_tests.html" style="--c:#84cc16"><span class="num">55</span><span class="ctitle">Bedside Reflex Tests and Signs</span></a>
+    <a class="card" href="neuro_56_lesion_reflex_patterns.html" style="--c:#84cc16"><span class="num">56</span><span class="ctitle">Lesion Site and Reflex Pattern</span></a>
+  </div>
+</section>
+
+<section class="section" data-section>
+  <div class="section-head"><svg class="dx-glyph" aria-hidden="true" style="color:#f97316"><use href="at-glyphs.svg?v=d9513977#g-artery"/></svg>
+    <span class="section-icon"></span>
+    <span class="section-title">Cerebrospinal Blood Supply</span>
+    <span class="section-badge">4 games</span>
+  </div>
+  <div class="cards">
+    <a class="card" href="neuro_57_carotid_system_arteries.html" style="--c:#f97316"><span class="num">57</span><span class="ctitle">Cerebral Arteries: Origin, Territory, Hallmark</span></a>
+    <a class="card" href="neuro_58_posterior_circulation_branches.html" style="--c:#f97316"><span class="num">58</span><span class="ctitle">Posterior Circulation: Parent Vessel and Territory</span></a>
+    <a class="card" href="neuro_59_spinal_cord_arteries.html" style="--c:#f97316"><span class="num">59</span><span class="ctitle">Spinal Cord Arterial Supply</span></a>
+    <a class="card" href="neuro_60_venous_sinus_drainage.html" style="--c:#f97316"><span class="num">60</span><span class="ctitle">Cerebral Veins and Dural Sinuses</span></a>
+  </div>
+</section>
+
+<div class="sess-head" data-sess>Session 2</div>
+<section class="section" data-section>
+  <div class="section-head"><svg class="dx-glyph" aria-hidden="true" style="color:#3b82f6"><use href="at-glyphs.svg?v=d9513977#g-neuron"/></svg>
+    <span class="section-icon"></span>
+    <span class="section-title">Functional Organization of the Autonomic Nervous System</span>
+    <span class="section-badge">4 games</span>
+  </div>
+  <div class="cards">
+    <a class="card" href="neuro_61_sympathetic_routes_by_target.html" style="--c:#3b82f6"><span class="num">61</span><span class="ctitle">Sympathetic Routes by Target Region</span></a>
+    <a class="card" href="neuro_62_pathway_types_compared.html" style="--c:#3b82f6"><span class="num">62</span><span class="ctitle">Somatic, Sympathetic, Parasympathetic and Visceral Afferent</span></a>
+    <a class="card" href="neuro_63_autonomic_ganglia_in_out.html" style="--c:#3b82f6"><span class="num">63</span><span class="ctitle">Autonomic Ganglia: What Comes In, What Goes Out</span></a>
+    <a class="card" href="neuro_64_lesion_site_patterns.html" style="--c:#3b82f6"><span class="num">64</span><span class="ctitle">Site of Disruption and Pattern of Dysfunction</span></a>
+  </div>
+</section>
+
+<section class="section" data-section>
+  <div class="section-head"><svg class="dx-glyph" aria-hidden="true" style="color:#f59e0b"><use href="at-glyphs.svg?v=d9513977#g-skin"/></svg>
+    <span class="section-icon"></span>
+    <span class="section-title">Somatosensory Encoding and Perception</span>
+    <span class="section-badge">4 games</span>
+  </div>
+  <div class="cards">
+    <a class="card" href="neuro_65_cutaneous_mechanoreceptors.html" style="--c:#f59e0b"><span class="num">65</span><span class="ctitle">Cutaneous Mechanoreceptors</span></a>
+    <a class="card" href="neuro_66_other_somatic_receptors.html" style="--c:#f59e0b"><span class="num">66</span><span class="ctitle">Other Somatic Receptor Populations</span></a>
+    <a class="card" href="neuro_67_stimulus_to_firing.html" style="--c:#f59e0b"><span class="num">67</span><span class="ctitle">From Stimulus to Afferent Firing</span></a>
+    <a class="card" href="neuro_68_what_where_how_sharp.html" style="--c:#f59e0b"><span class="num">68</span><span class="ctitle">Coding What, Where and How Sharply</span></a>
+  </div>
+</section>
+
+<section class="section" data-section>
+  <div class="section-head"><svg class="dx-glyph" aria-hidden="true" style="color:#10b981"><use href="at-glyphs.svg?v=d9513977#g-flame"/></svg>
+    <span class="section-icon"></span>
+    <span class="section-title">Nociception and Ascending Pain Transmission</span>
+    <span class="section-badge">4 games</span>
+  </div>
+  <div class="cards">
+    <a class="card" href="neuro_69_nociceptor_signaling_terms.html" style="--c:#10b981"><span class="num">69</span><span class="ctitle">From Noxious Stimulus to Afferent Firing</span></a>
+    <a class="card" href="neuro_70_adelta_vs_c_fibers.html" style="--c:#10b981"><span class="num">70</span><span class="ctitle">A-delta vs C Fibers and the Two Pains</span></a>
+    <a class="card" href="neuro_71_ascending_pathway_elements.html" style="--c:#10b981"><span class="num">71</span><span class="ctitle">Neurons and Tracts of the Ascending Pathway</span></a>
+    <a class="card" href="neuro_72_lesion_site_pain_deficit.html" style="--c:#10b981"><span class="num">72</span><span class="ctitle">Lesion Site and Predicted Pain Deficit</span></a>
+  </div>
+</section>
+
+<section class="section" data-section>
+  <div class="section-head"><svg class="dx-glyph" aria-hidden="true" style="color:#8b5cf6"><use href="at-glyphs.svg?v=d9513977#g-flame"/></svg>
+    <span class="section-icon"></span>
+    <span class="section-title">Pain Modulation and Altered Pain Processing</span>
+    <span class="section-badge">4 games</span>
+  </div>
+  <div class="cards">
+    <a class="card" href="neuro_73_segmental_gate_changes.html" style="--c:#8b5cf6"><span class="num">73</span><span class="ctitle">Changes at the Segmental Gate</span></a>
+    <a class="card" href="neuro_74_descending_control_centers.html" style="--c:#8b5cf6"><span class="num">74</span><span class="ctitle">Descending Pain Control: Who Does What</span></a>
+    <a class="card" href="neuro_75_altered_pain_terms.html" style="--c:#8b5cf6"><span class="num">75</span><span class="ctitle">Naming Altered Pain</span></a>
+    <a class="card" href="neuro_76_sensitization_patterns.html" style="--c:#8b5cf6"><span class="num">76</span><span class="ctitle">Predicting Pain From Altered Processing</span></a>
+  </div>
+</section>
+
+<div class="sess-head" data-sess>Session 3</div>
+<section class="section" data-section>
+  <div class="section-head"><svg class="dx-glyph" aria-hidden="true" style="color:#06b6d4"><use href="at-glyphs.svg?v=d9513977#g-foot"/></svg>
+    <span class="section-icon"></span>
+    <span class="section-title">Peripheral Neuropathy</span>
+    <span class="section-badge">4 games</span>
+  </div>
+  <div class="cards">
+    <a class="card" href="neuro_77_major_neuropathies_compared.html" style="--c:#06b6d4"><span class="num">77</span><span class="ctitle">Five Neuropathies Side by Side</span></a>
+    <a class="card" href="neuro_78_nutritional_neuropathies.html" style="--c:#06b6d4"><span class="num">78</span><span class="ctitle">Vitamin and Mineral Neuropathies</span></a>
+    <a class="card" href="neuro_79_systemic_infectious_causes.html" style="--c:#06b6d4"><span class="num">79</span><span class="ctitle">Systemic, Infectious and Infiltrative Causes</span></a>
+    <a class="card" href="neuro_80_workup_tests.html" style="--c:#06b6d4"><span class="num">80</span><span class="ctitle">Choosing the Test</span></a>
+  </div>
+</section>
+
+<section class="section" data-section>
+  <div class="section-head"><svg class="dx-glyph" aria-hidden="true" style="color:#ec4899"><use href="at-glyphs.svg?v=d9513977#g-pill"/></svg>
+    <span class="section-icon"></span>
+    <span class="section-title">SSRI &amp; SNRI Medications</span>
+    <span class="section-badge">4 games</span>
+  </div>
+  <div class="cards">
+    <a class="card" href="neuro_81_agent_specific_issues.html" style="--c:#ec4899"><span class="num">81</span><span class="ctitle">Agent-Specific Considerations</span></a>
+    <a class="card" href="neuro_82_indications_agents.html" style="--c:#ec4899"><span class="num">82</span><span class="ctitle">Indications Beyond Depression</span></a>
+    <a class="card" href="neuro_83_class_wide_warnings.html" style="--c:#ec4899"><span class="num">83</span><span class="ctitle">Important Class-Wide Warnings</span></a>
+    <a class="card" href="neuro_84_common_adverse_effects.html" style="--c:#ec4899"><span class="num">84</span><span class="ctitle">Common Adverse Effects and Fixes</span></a>
+  </div>
+</section>
+
+<section class="section" data-section>
+  <div class="section-head"><svg class="dx-glyph" aria-hidden="true" style="color:#84cc16"><use href="at-glyphs.svg?v=d9513977#g-syringe"/></svg>
+    <span class="section-icon"></span>
+    <span class="section-title">Local Anesthetics</span>
+    <span class="section-badge">4 games</span>
+  </div>
+  <div class="cards">
+    <a class="card" href="neuro_85_routes_of_anesthesia.html" style="--c:#84cc16"><span class="num">85</span><span class="ctitle">Anesthesia Techniques</span></a>
+    <a class="card" href="neuro_86_signature_agents.html" style="--c:#84cc16"><span class="num">86</span><span class="ctitle">Local Anesthetic Agents</span></a>
+    <a class="card" href="neuro_87_adverse_effects.html" style="--c:#84cc16"><span class="num">87</span><span class="ctitle">Adverse Effects of Local Anesthetics</span></a>
+    <a class="card" href="neuro_88_interactions_and_rescue.html" style="--c:#84cc16"><span class="num">88</span><span class="ctitle">Combinations and Rescue Drugs</span></a>
+  </div>
+</section>
+
+<section class="section" data-section>
+  <div class="section-head"><svg class="dx-glyph" aria-hidden="true" style="color:#f97316"><use href="at-glyphs.svg?v=d9513977#g-spine"/></svg>
+    <span class="section-icon"></span>
+    <span class="section-title">Spinal Cord Lesions</span>
+    <span class="section-badge">4 games</span>
+  </div>
+  <div class="cards">
+    <a class="card" href="neuro_89_classic_cord_syndromes.html" style="--c:#f97316"><span class="num">89</span><span class="ctitle">Classic Spinal Cord Syndromes</span></a>
+    <a class="card" href="neuro_90_compression_by_site.html" style="--c:#f97316"><span class="num">90</span><span class="ctitle">Stenosis, Conus and Cauda Equina</span></a>
+    <a class="card" href="neuro_91_breathing_by_injury_level.html" style="--c:#f97316"><span class="num">91</span><span class="ctitle">Complete Cord Injury: Breathing by Level</span></a>
+    <a class="card" href="neuro_92_myelopathy_causes.html" style="--c:#f97316"><span class="num">92</span><span class="ctitle">Causes of Myelopathy: Tempo and Clues</span></a>
+  </div>
+</section>
+</div>
+
+</main>
+
+<script>
+document.getElementById('search').addEventListener('input', function() {
+  const q = this.value.toLowerCase().trim();
+  let anyVisible = false;
+  document.querySelectorAll('.section').forEach(sec => {
+    let secVisible = false;
+    sec.querySelectorAll('.card').forEach(c => {
+      const match = c.textContent.toLowerCase().includes(q);
+      c.style.display = match ? '' : 'none';
+      if (match) secVisible = true;
+    });
+    sec.style.display = secVisible ? '' : 'none';
+    if (secVisible) anyVisible = true;
+  });
+  // A week heading with nothing left under it is just noise while searching.
+  document.querySelectorAll('.week').forEach(wk => {
+    const has = Array.from(wk.querySelectorAll('.section'))
+      .some(s => s.style.display !== 'none');
+    wk.style.display = has ? '' : 'none';
+  });
+  document.getElementById('noResults').style.display = anyVisible ? 'none' : 'block';
+});
+</script>
+<script>
+// Week / Session headers (class schedule): hide any header whose sections are
+// all filtered out by the search box. Registered after the search handler.
+(function () {
+  var box = document.getElementById('search');
+  if (!box) return;
+  function vis(el) { return el.style.display !== 'none'; }
+  box.addEventListener('input', function () {
+    document.querySelectorAll('[data-sess]').forEach(function (h) {
+      var n = h.nextElementSibling, any = false;
+      while (n && !n.hasAttribute('data-sess')) {
+        if (n.hasAttribute('data-section') && vis(n)) { any = true; break; }
+        n = n.nextElementSibling;
+      }
+      h.style.display = any ? '' : 'none';
+    });
+    document.querySelectorAll('[data-week]').forEach(function (w) {
+      var any = Array.prototype.some.call(w.querySelectorAll('[data-section]'), vis);
+      w.style.display = any ? '' : 'none';
+    });
+  });
+})();
+</script>
+</body>
+</html>
