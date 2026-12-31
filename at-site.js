@@ -2,7 +2,7 @@
    Do not edit by hand: change courses.json and re-run the sync. */
 window.AT_SITE = {
  "course": "Neuro",
- "title": "Neuro Games",
+ "title": "Neuro Study Games",
  "kind": "game",
  "accent": "#3b82f6",
  "onAccent": "#0f172a",
@@ -13,13 +13,18 @@ window.AT_SITE = {
    "current": false
   },
   {
-   "label": "Games",
+   "label": "Study Games",
    "url": "https://zbenja168.github.io/neuro-dragndrop/",
    "current": true
   },
   {
    "label": "Diagram Labeler",
    "url": "https://zbenja168.github.io/neuro-labeler/",
+   "current": false
+  },
+  {
+   "label": "Brick Buzz",
+   "url": "https://zbenja168.github.io/BuzzCards/?c=neuro",
    "current": false
   }
  ],
